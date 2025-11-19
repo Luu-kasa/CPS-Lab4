@@ -1,0 +1,31 @@
+const int FAN_PIN = 9; 
+const unsigned long CYCLE_DURATION = 15000;  // 15s cycle time
+const unsigned long RAMP_DURATION = 5000;   // ramping for 5s
+
+const int MIN_PWM = 60;  // Starting at 60 in order for the fan to spin
+const int MAX_PWM = 255; // Max speed 
+
+unsigned long lastCycleStart = 0; // Stores the time since the last 15s cycle started.
+
+void setup() {
+  pinMode(FAN_PIN, OUTPUT);       //Pin 9 as output
+}
+
+void loop() {
+  unsigned long currentTime = millis();
+  unsigned long timeInCycle = currentTime - lastCycleStart;   //Time of the current cycle
+
+  if (timeInCycle < RAMP_DURATION) {
+    long pwmValue = map(timeInCycle, 0, RAMP_DURATION, MIN_PWM, MAX_PWM); //Ramping function.
+    analogWrite(FAN_PIN, pwmValue);                                       //Write PWM value to pin 9.
+  }
+
+
+  else if (timeInCycle < CYCLE_DURATION) {
+    analogWrite(FAN_PIN, 0);                      //Turn fan off for 10s
+  }
+
+  else {
+    lastCycleStart = currentTime;
+  }
+}

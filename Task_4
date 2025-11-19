@@ -1,0 +1,15 @@
+#define F_CPU 16000000UL    // Define the CPU frequency
+#include <avr/io.h>
+#include <util/delay.h>     //Define headers
+
+void setup() {
+  DDRB |= (1 << PB1);       //Pin 9 as output
+}
+
+void loop() {
+  PORTB |= (1 << PB1);
+  _delay_ms(3000);          //Pin 9 on for 3 seconds
+
+  PORTB &= ~(1 << PB1);
+  _delay_ms(10000);          //Pin 9 off for 10 seconds
+}
